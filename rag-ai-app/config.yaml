@@ -1,0 +1,24 @@
+model:
+  name: "facebook/rag-token-nq"
+  type: "retrieval-augmented-generation"
+  parameters:
+    max_length: 512
+    num_beams: 5
+    temperature: 0.7
+
+retriever:
+  top_k: 5
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+generator:
+  max_length: 150
+  min_length: 30
+  do_sample: true
+
+api_keys:
+  openai: "your_openai_api_key_here"
+  other_service: "your_other_service_api_key_here"
+
+logging:
+  level: "INFO"
+  file: "logs/app.log"
